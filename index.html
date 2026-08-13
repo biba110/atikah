@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aatikah | Cinematic Story-Teller & Content Creator</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkbg: '#0a0a0a',
+                        cardbg: '#141414',
+                        brandred: '#ff3366',
+                        cream: '#f4f1ea',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- GSAP for advanced text and scroll animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0a0a0a;
+            color: #f4f1ea;
+            overflow-x: hidden;
+        }
+
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff3366;
+        }
+    </style>
+</head>
+<body class="bg-darkbg text-cream antialiased selection:bg-brandred selection:text-white">
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-darkbg/80 backdrop-blur-md border-b border-neutral-900 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="text-xl font-bold tracking-wider serif-font flex items-center gap-2">
+                <span class="text-brandred">_</span>_atikaholic_
+            </a>
+            
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-400">
+                <a href="#about" class="hover:text-cream transition-colors">About</a>
+                <a href="#impact" class="hover:text-cream transition-colors">Impact & Reach</a>
+                <a href="#services" class="hover:text-cream transition-colors">Services</a>
+                <a href="#process" class="hover:text-cream transition-colors">Process</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="mailto:atikahere13@gmail.com" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-900 border border-neutral-800 text-sm font-semibold hover:border-brandred transition-all">
+                    <span>Collaborate</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+                <button id="menu-btn" class="md:hidden p-2 rounded-lg bg-neutral-900 border border-neutral-800 text-cream">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Modal -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-darkbg/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8 text-2xl font-semibold opacity-0 pointer-events-none transition-opacity duration-300 md:hidden">
+        <a href="#about" class="mobile-link hover:text-brandred">About</a>
+        <a href="#impact" class="mobile-link hover:text-brandred">Impact & Reach</a>
+        <a href="#services" class="mobile-link hover:text-brandred">Services</a>
+        <a href="#process" class="mobile-link hover:text-brandred">Process</a>
+        <a href="mailto:atikahere13@gmail.com" class="px-8 py-3 rounded-full bg-brandred text-white text-lg">DM / Email Me</a>
+        <button id="close-menu" class="absolute top-6 right-6 p-2 text-neutral-400 hover:text-white">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-24 pb-12 overflow-hidden border-b border-neutral-900/50">
+        <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#ff3366_1px,transparent_1px)] [background-size:32px_32px]"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+            <!-- Left Text Content -->
+            <div class="lg:col-span-7 flex flex-col items-start text-left">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-xs font-semibold text-brandred mb-6 uppercase tracking-widest">
+                    <span class="w-2 h-2 rounded-full bg-brandred animate-pulse"></span>
+                    Available for Brand Collaborations
+                </div>
+
+                <!-- Animated Big Header Text -->
+                <h1 class="text-6xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight serif-font leading-none mb-6 overflow-hidden">
+                    <span class="hero-text-anim inline-block text-cream">ATIKAH</span>
+                </h1>
+
+                <p class="text-xl serif-font italic text-neutral-400 mb-6">Cinematic Story-Teller & Content Creator</p>
+
+                <p class="text-lg text-neutral-300 max-w-xl font-light leading-relaxed mb-8">
+                    I am a professional and passionate content creator and video editor with more than 4 years of experience. I work on time, provide quality content, and connect deeply with student struggles and relatable life moments.
+                </p>
+
+                <div class="flex flex-wrap gap-4 w-full sm:w-auto">
+                    <a href="https://www.instagram.com/_atikaholic_?igsh=bTJiemI5YXo4bnV3" target="_blank" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-brandred text-white font-semibold hover:bg-opacity-90 transition-all shadow-lg shadow-brandred/20">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                        <span>DM Me Collaboration</span>
+                    </a>
+                    <a href="#impact" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-neutral-900 border border-neutral-800 font-semibold hover:border-neutral-700 transition-all">
+                        <span>View My Work</span>
+                        <i data-lucide="arrow-down" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Avatar Graphic Fixed with avatar_HD.jpg -->
+            <div class="lg:col-span-5 relative flex justify-center items-center">
+                <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-brandred/10 blur-3xl -z-10"></div>
+                <div class="relative w-full max-w-md rounded-2xl overflow-hidden border border-neutral-800 bg-cardbg p-4 shadow-2xl">
+                    <img src="avatar_HD.png" alt="Aatikah Avatar" class="w-full h-auto object-cover rounded-xl transform hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-darkbg/80 backdrop-blur-md border border-neutral-800 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-neutral-400 font-medium">Handle</p>
+                            <p class="text-sm font-bold text-cream">@_atikaholic_</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 text-xs text-brandred font-bold bg-brandred/10 px-3 py-1 rounded-full">
+                            <i data-lucide="badge-check" class="w-4 h-4"></i> Verified
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements & Audience Impact Section -->
+    <section id="impact" class="py-24 bg-cardbg/50 border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl sm:text-4xl font-extrabold serif-font mb-4">Proven Audience Impact & Reach</h2>
+                <p class="text-neutral-400">High engagement, powerful student relatability, and massive organic reach metrics that convert viewers into loyal brand advocates.</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <div class="p-8 rounded-2xl bg-darkbg border border-neutral-800 text-center relative overflow-hidden group hover:border-brandred transition-colors">
+                    <div class="absolute top-0 right-0 p-4 text-neutral-800 group-hover:text-brandred/20 transition-colors">
+                        <i data-lucide="trending-up" class="w-16 h-16"></i>
+                    </div>
+                    <h3 class="text-4xl sm:text-5xl font-extrabold text-brandred mb-2 serif-font">82.1K+</h3>
+                    <p class="text-sm font-semibold text-cream uppercase tracking-wider mb-1">Monthly Views</p>
+                    <p class="text-xs text-neutral-400">Consistent organic profile reach over the last 30 days</p>
+                </div>
+
+                <div class="p-8 rounded-2xl bg-darkbg border border-neutral-800 text-center relative overflow-hidden group hover:border-brandred transition-colors">
+                    <div class="absolute top-0 right-0 p-4 text-neutral-800 group-hover:text-brandred/20 transition-colors">
+                        <i data-lucide="users" class="w-16 h-16"></i>
+                    </div>
+                    <h3 class="text-4xl sm:text-5xl font-extrabold text-cream mb-2 serif-font">100K+</h3>
+                    <p class="text-sm font-semibold text-cream uppercase tracking-wider mb-1">Total Audience Views</p>
+                    <p class="text-xs text-neutral-400">Deep resonance with students and young adults across Pakistan</p>
+                </div>
+
+                <div class="p-8 rounded-2xl bg-darkbg border border-neutral-800 text-center relative overflow-hidden group hover:border-brandred transition-colors">
+                    <div class="absolute top-0 right-0 p-4 text-neutral-800 group-hover:text-brandred/20 transition-colors">
+                        <i data-lucide="award" class="w-16 h-16"></i>
+                    </div>
+                    <h3 class="text-4xl sm:text-5xl font-extrabold text-brandred mb-2 serif-font">4+ Years</h3>
+                    <p class="text-sm font-semibold text-cream uppercase tracking-wider mb-1">Content Expertise</p>
+                    <p class="text-xs text-neutral-400">Mastery in niche storytelling, video editing, and voiceovers</p>
+                </div>
+            </div>
+
+            <!-- Screenshots Showcase Grid -->
+            <div class="mb-8 text-center">
+                <h3 class="text-2xl font-bold mb-2 serif-font">Verified Performance Screenshots</h3>
+                <p class="text-xs font-bold text-brandred uppercase tracking-widest">Real Instagram Insights & Reach Data</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Screenshot 1 -->
+                <div class="rounded-2xl bg-darkbg border border-neutral-800 p-4 flex flex-col justify-between hover:border-brandred transition-all">
+                    <div>
+                        <div class="rounded-xl overflow-hidden border border-neutral-800 mb-4 bg-neutral-900">
+                            <img src="WhatsApp Image 2026-08-06 at 10.52.16 PMp.jpeg" alt="Profile Overview" class="w-full h-auto object-cover hover:scale-105 transition-transform duration-300">
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-cream mb-1">Instagram Dashboard</h4>
+                        <p class="text-xs text-neutral-400">82.1K views in the last 30 days showing consistent audience reach.</p>
+                    </div>
+                </div>
+
+                <!-- Screenshot 2 -->
+                <div class="rounded-2xl bg-darkbg border border-neutral-800 p-4 flex flex-col justify-between hover:border-brandred transition-all">
+                    <div>
+                        <div class="rounded-xl overflow-hidden border border-neutral-800 mb-4 bg-neutral-900">
+                            <img src="WhatsApp Image 2026-08-06 at 10.52.16 PM.jpeg" alt="Viral Reel Insights" class="w-full h-auto object-cover hover:scale-105 transition-transform duration-300">
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-cream mb-1">Viral Result Reel</h4>
+                        <p class="text-xs text-neutral-400">45.5K+ views and massive interactions from student viewers.</p>
+                    </div>
+                </div>
+
+                <!-- Screenshot 3 -->
+                <div class="rounded-2xl bg-darkbg border border-neutral-800 p-4 flex flex-col justify-between hover:border-brandred transition-all">
+                    <div>
+                        <div class="rounded-xl overflow-hidden border border-neutral-800 mb-4 bg-neutral-900">
+                            <img src="WhatsApp Image 2026-08-06 at 10.52.17 PM.jpeg" alt="Collab Insights" class="w-full h-auto object-cover hover:scale-105 transition-transform duration-300">
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-cream mb-1">Collaboration Metrics</h4>
+                        <p class="text-xs text-neutral-400">High engagement reach across partnership posts.</p>
+                    </div>
+                </div>
+
+                <!-- Screenshot 4 -->
+                <div class="rounded-2xl bg-darkbg border border-neutral-800 p-4 flex flex-col justify-between hover:border-brandred transition-all">
+                    <div>
+                        <div class="rounded-xl overflow-hidden border border-neutral-800 mb-4 bg-neutral-900">
+                            <img src="WhatsApp Image 2026-08-06 at 10.52.17 pp.jpeg" alt="Audience Retention" class="w-full h-auto object-cover hover:scale-105 transition-transform duration-300">
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-cream mb-1">Audience Retention</h4>
+                        <p class="text-xs text-neutral-400">Strong watch times and low skip rates on voiceover content.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="py-24 border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-5">
+                <div class="p-8 rounded-2xl bg-cardbg border border-neutral-800 relative">
+                    <div class="absolute -top-4 -left-4 w-12 h-12 bg-brandred rounded-xl flex items-center justify-center font-bold text-white shadow-lg">4+</div>
+                    <h3 class="text-2xl font-bold serif-font mb-4 mt-2">Years of Creative Journey</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                        I started making content in 2023, spending years recognizing my niche. Because I'm into many things—crafting, reading, painting, and video editing—I channel all of that passion into relatable student struggles and college life storytelling.
+                    </p>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 text-sm font-medium">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-brandred"></i>
+                            <span>Entertaining & Relatable Voiceovers</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm font-medium">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-brandred"></i>
+                            <span>High Student Engagement & Community Trust</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm font-medium">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-brandred"></i>
+                            <span>Unmatched Consistency & Dedication</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-6">
+                <span class="text-xs font-bold text-brandred uppercase tracking-widest">About The Creator</span>
+                <h2 class="text-4xl font-extrabold serif-font leading-tight">Turning Raw Ideas Into High-Impact Visual Stories</h2>
+                <p class="text-neutral-300 leading-relaxed font-light text-lg">
+                    Alongside my content journey, I built an active community space in 2023-2024 and regularly help creator friends turn raw footage into eye-catching, highly engaging quality content. 
+                </p>
+                <p class="text-neutral-400 leading-relaxed">
+                    When you collaborate with me, you are partnering with someone dedicated to meticulous quality, timely delivery, and unique humor that deeply resonates with students and young demographics across Pakistan and beyond.
+                </p>
+                <div class="pt-4 flex items-center gap-6">
+                    <div>
+                        <p class="text-3xl font-extrabold serif-font text-cream">100K+</p>
+                        <p class="text-xs text-neutral-400 uppercase tracking-wider">Views / Month Potential</p>
+                    </div>
+                    <div class="w-px h-12 bg-neutral-800"></div>
+                    <div>
+                        <p class="text-3xl font-extrabold serif-font text-brandred">100%</p>
+                        <p class="text-xs text-neutral-400 uppercase tracking-wider">Dedication & Quality</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services / What I Offer -->
+    <section id="services" class="py-24 bg-cardbg/50 border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-bold text-brandred uppercase tracking-widest">Collaboration Offerings</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold serif-font mt-2 mb-4">How We Can Work Together</h2>
+                <p class="text-neutral-400">Tailored promotional packages designed to showcase your brand directly to an engaged, relatable audience on Instagram.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-8 rounded-2xl bg-darkbg border border-neutral-800 hover:border-brandred transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-brandred/10 text-brandred flex items-center justify-center mb-6 group-hover:bg-brandred group-hover:text-white transition-colors">
+                        <i data-lucide="video" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 serif-font">Sponsored Reels</h3>
+                    <p class="text-sm text-neutral-400 mb-6 leading-relaxed">High-engagement cinematic video reels featuring unique voiceovers, student humor, and organic product integration.</p>
+                    <a href="https://www.instagram.com/_atikaholic_?igsh=bTJiemI5YXo4bnV3" target="_blank" class="inline-flex items-center gap-2 text-sm font-semibold text-brandred hover:underline">
+                        <span>Book Collaboration</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <div class="p-8 rounded-2xl bg-darkbg border border-neutral-800 hover:border-brandred transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-brandred/10 text-brandred flex items-center justify-center mb-6 group-hover:bg-brandred group-hover:text-white transition-colors">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 serif-font">Instagram Stories</h3>
+                    <p class="text-sm text-neutral-400 mb-6 leading-relaxed">Interactive story sequences, swipe-up links, and direct product highlights tailored for immediate follower action.</p>
+                    <a href="https://www.instagram.com/_atikaholic_?igsh=bTJiemI5YXo4bnV3" target="_blank" class="inline-flex items-center gap-2 text-sm font-semibold text-brandred hover:underline">
+                        <span>Book Collaboration</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <div class="p-8 rounded-2xl bg-darkbg border border-neutral-800 hover:border-brandred transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-brandred/10 text-brandred flex items-center justify-center mb-6 group-hover:bg-brandred group-hover:text-white transition-colors">
+                        <i data-lucide="clapperboard" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 serif-font">UGC Content Creation</h3>
+                    <p class="text-sm text-neutral-400 mb-6 leading-relaxed">Authentic user-generated content created specifically for your brand's official channels with professional editing.</p>
+                    <a href="https://www.instagram.com/_atikaholic_?igsh=bTJiemI5YXo4bnV3" target="_blank" class="inline-flex items-center gap-2 text-sm font-semibold text-brandred hover:underline">
+                        <span>Book Collaboration</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-24 border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-bold text-brandred uppercase tracking-widest">Seamless Collaboration</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold serif-font mt-2 mb-4">How We Work Together</h2>
+                <p class="text-neutral-400">Clear, transparent, and prompt communication from initial inquiry to final delivery.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="p-6 rounded-2xl bg-cardbg border border-neutral-800 relative">
+                    <span class="text-4xl font-extrabold text-neutral-800 serif-font absolute top-4 right-6">01</span>
+                    <h3 class="text-lg font-bold mb-2 mt-4">Direct Message / Email</h3>
+                    <p class="text-xs text-neutral-400 leading-relaxed">Reach out via Instagram DM or email with your brand collaboration proposal or PR brief.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-cardbg border border-neutral-800 relative">
+                    <span class="text-4xl font-extrabold text-neutral-800 serif-font absolute top-4 right-6">02</span>
+                    <h3 class="text-lg font-bold mb-2 mt-4">Concept & Strategy</h3>
+                    <p class="text-xs text-neutral-400 leading-relaxed">We align on creative direction, incorporating relatable student humor and storytelling hooks.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-cardbg border border-neutral-800 relative">
+                    <span class="text-4xl font-extrabold text-neutral-800 serif-font absolute top-4 right-6">03</span>
+                    <h3 class="text-lg font-bold mb-2 mt-4">Creation & Review</h3>
+                    <p class="text-xs text-neutral-400 leading-relaxed">Production of high-quality voiceover content with strict adherence to agreed deadlines.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-cardbg border border-neutral-800 relative">
+                    <span class="text-4xl font-extrabold text-neutral-800 serif-font absolute top-4 right-6">04</span>
+                    <h3 class="text-lg font-bold mb-2 mt-4">Publishing & Impact</h3>
+                    <p class="text-xs text-neutral-400 leading-relaxed">Live publishing on Instagram with maximum engagement and analytics reporting.</p>
+                </div>
+            </div>
+
+            <!-- CTA Banner -->
+            <div class="mt-16 p-10 rounded-3xl bg-gradient-to-r from-neutral-900 via-cardbg to-neutral-900 border border-neutral-800 text-center flex flex-col items-center">
+                <h3 class="text-3xl font-bold serif-font mb-4">Ready to Collaborate with Atikah?</h3>
+                <p class="text-neutral-400 max-w-xl mb-8 text-sm">Let's create engaging, relatable content that connects your brand with an active and passionate audience.</p>
+                <div class="flex flex-wrap gap-4 justify-center">
+                    <a href="mailto:atikahere13@gmail.com" class="px-8 py-4 rounded-full bg-brandred text-white font-semibold hover:bg-opacity-90 transition-all shadow-lg shadow-brandred/20">
+                        Email: atikahere13@gmail.com
+                    </a>
+                    <a href="https://www.instagram.com/_atikaholic_?igsh=bTJiemI5YXo4bnV3" target="_blank" class="px-8 py-4 rounded-full bg-neutral-800 text-cream font-semibold hover:bg-neutral-700 transition-all">
+                        Instagram DM
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-darkbg border-t border-neutral-900 text-sm text-neutral-500">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-2 serif-font font-bold text-cream text-lg">
+                <span class="text-brandred">_</span>_atikaholic_
+            </div>
+            
+            <p>© 2026 Atikah. All rights reserved. Cinematic Story-Teller & Content Creator.</p>
+
+            <div class="flex items-center gap-6">
+                <a href="https://www.instagram.com/_atikaholic_?igsh=bTJiemI5YXo4bnV3" target="_blank" class="hover:text-cream transition-colors">
+                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                </a>
+                <a href="mailto:atikahere13@gmail.com" class="hover:text-cream transition-colors">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Initialize Lucide Icons & Animations -->
+    <script>
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const closeMenu = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+        });
+
+        closeMenu.addEventListener('click', () => {
+            mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+            });
+        });
+
+        // GSAP Hero Text Animation
+        gsap.from(".hero-text-anim", {
+            y: 100,
+            opacity: 0,
+            duration: 1.2,
+            ease: "power4.out",
+            delay: 0.2
+        });
+    </script>
+</body>
+</html>
